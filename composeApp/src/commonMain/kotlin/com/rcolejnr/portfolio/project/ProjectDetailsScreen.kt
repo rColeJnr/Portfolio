@@ -60,13 +60,9 @@ import com.rcolejnr.portfolio.core.utils.AppConstants
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import portfolio.composeapp.generated.resources.Res
-import portfolio.composeapp.generated.resources.about_github
 import portfolio.composeapp.generated.resources.back
 import portfolio.composeapp.generated.resources.challenges_solutions
 import portfolio.composeapp.generated.resources.development_time
-import portfolio.composeapp.generated.resources.github
-import portfolio.composeapp.generated.resources.google_play
-import portfolio.composeapp.generated.resources.google_play_store
 import portfolio.composeapp.generated.resources.growth_learning
 import portfolio.composeapp.generated.resources.key_features
 import portfolio.composeapp.generated.resources.project_overview
@@ -175,69 +171,35 @@ fun ProjectDetailsScreen(projectId: String, onBackClick: () -> Unit) {
                     )
                 }
 
-                // Project Links
+                // Project Links (none while the code isn't public)
                 val uriHandler = LocalUriHandler.current
-                if (projectId == "1") {
-                    Row(
+                if (project.links.isNotEmpty()) {
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        TextButton(
-                            onClick = { uriHandler.openUri(project.link) },
-                            modifier = Modifier.background(
-                                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                RoundedCornerShape(16.dp)
-                            ),
-                        ) {
-                            Icon(
-                                painter = painterResource(Res.drawable.github),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                stringResource(Res.string.about_github),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        project.links.forEach { link ->
+                            TextButton(
+                                onClick = { uriHandler.openUri(link.url) },
+                                modifier = Modifier.background(
+                                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                    RoundedCornerShape(16.dp)
+                                ),
+                            ) {
+                                Icon(
+                                    painter = painterResource(link.icon),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    stringResource(link.label),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
-                        TextButton(
-                            onClick = { uriHandler.openUri("https://play.google.com/store/apps/details?id=com.rick.moviecatalog&pcampaignid=web_share") },
-                            modifier = Modifier.background(
-                                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                RoundedCornerShape(12.dp)
-                            ),
-                        ) {
-                            Icon(
-                                painter = painterResource(Res.drawable.google_play),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                stringResource(Res.string.google_play_store),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                } else {
-                    TextButton(
-                        onClick = { uriHandler.openUri(project.link) },
-                        modifier = Modifier.background(
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            RoundedCornerShape(16.dp)
-                        ),
-                    ) {
-                        Icon(
-                            painter = painterResource(Res.drawable.github),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            stringResource(Res.string.about_github),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
                     }
                 }
 

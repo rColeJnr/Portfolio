@@ -27,10 +27,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.rcolejnr.portfolio.data.Project
@@ -47,14 +46,8 @@ fun ProjectsSection(
         Modifier.padding(horizontal = 24.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = stringResource(Res.string.featured_projects),
-            style = MaterialTheme.typography.displaySmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center
-        )
-        Spacer(Modifier.height(10.dp))
+        SectionTitle(stringResource(Res.string.featured_projects))
+        Spacer(Modifier.height(24.dp))
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
@@ -71,10 +64,10 @@ fun ProjectsSection(
 fun ProjectCard(project: Project, onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
-    val scale by animateFloatAsState(if (isHovered) 1.05f else 1f)
+    val scale by animateFloatAsState(if (isHovered) 1.03f else 1f)
 
     Card(
-        modifier = Modifier.size(width = 360.dp, height = 380.dp).padding(10.dp).graphicsLayer {
+        modifier = Modifier.size(width = 360.dp, height = 430.dp).padding(10.dp).graphicsLayer {
             scaleX = scale
             scaleY = scale
         }.clickable(
@@ -82,50 +75,68 @@ fun ProjectCard(project: Project, onClick: () -> Unit) {
             indication = LocalIndication.current,
             onClick = onClick
         ),
-        shape = RoundedCornerShape(32.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (isHovered) 12.dp else 2.dp)
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        border = CardDefaults.outlinedCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isHovered) 10.dp else 0.dp)
     ) {
         Column {
             Box(
-                Modifier.fillMaxWidth().height(220.dp)
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                Modifier
+                    .fillMaxWidth()
+                    .height(190.dp)
+                    .background(
+                        Brush.linearGradient(
+                            listOf(
+                                MaterialTheme.colorScheme.primaryContainer,
+                                MaterialTheme.colorScheme.secondaryContainer
+                            )
+                        )
+                    )
             ) {
                 Image(
                     painter = painterResource(project.logo),
                     contentDescription = null,
                     modifier = Modifier
-
-                        .size(150.dp)
-                        .padding(12.dp)
+                        .size(120.dp)
                         .clip(RoundedCornerShape(24.dp))
                         .align(Alignment.Center),
                     contentScale = ContentScale.Crop
                 )
                 Text(
                     project.platform,
-                    modifier = Modifier.padding(12.dp).background(
-                            MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
-                            RoundedCornerShape(12.dp)
-                        ).padding(horizontal = 12.dp, vertical = 4.dp).align(Alignment.TopEnd),
+                    modifier = Modifier
+                        .padding(12.dp)
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f), RoundedCornerShape(50))
+                        .padding(horizontal = 12.dp, vertical = 4.dp)
+                        .align(Alignment.TopEnd),
                     style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
-            Column(Modifier.padding(12.dp)) {
+            Column(Modifier.padding(16.dp)) {
                 Text(
                     stringResource(project.name),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(6.dp))
                 Text(
-                    stringResource(project.description),
+                    stringResource(project.shortDescription),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
+                Spacer(Modifier.height(12.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    project.technologies.take(3).forEach { Pill(stringResource(it), Accent.Primary) }
+                }
             }
         }
     }

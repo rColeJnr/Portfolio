@@ -17,5 +17,12 @@ data class Project(
     val technologies: List<StringResource>,
     val challenges: List<StringResource>,
     val keyFeatures: List<StringResource>,
-    val link: String,
+    /** Buttons on the details screen (GitHub, Google Play…); empty when the code isn't public yet. */
+    val links: List<ProjectLink>,
+)
+
+data class ProjectLink(
+    val label: StringResource,
+    val url: String,
+    val icon: DrawableResource,
 )

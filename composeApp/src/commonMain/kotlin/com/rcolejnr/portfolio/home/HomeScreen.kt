@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,9 +24,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -106,11 +102,16 @@ fun HomeSections(
             state = lazyListState
         ) {
             stickyHeader {
-                HomeHeader(
-                    selectedHomeSection = screenState.selectedSection,
-                    onSectionSelected = { section ->
-                        onSectionClick(section.index)
-                    })
+                Column {
+                    HomeHeader(
+                        selectedHomeSection = screenState.selectedSection,
+                        onSectionSelected = { section ->
+                            onSectionClick(section.index)
+                        })
+                    androidx.compose.material3.HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    )
+                }
             }
             when {
                 screenState.isLoading -> item {
@@ -153,13 +154,7 @@ fun HomeSections(
                             Modifier.padding(horizontal = 24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Text(
-                                stringResource(Res.string.section_experience_skills),
-                                style = MaterialTheme.typography.displaySmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                textAlign = TextAlign.Center
-                            )
+                            SectionTitle(stringResource(Res.string.section_experience_skills))
                             Spacer(Modifier.height(32.dp))
 
                             FlowRow(
@@ -176,7 +171,7 @@ fun HomeSections(
                                     Res.string.section_programming_languages,
                                     getProgrammingLanguages(),
                                     itemWidth,
-                                    Color.Cyan,
+                                    Accent.Primary,
                                     icon = Res.drawable.angle_brackets
                                 )
                                 LanguageCard(itemWidth)
@@ -192,7 +187,7 @@ fun HomeSections(
                                 Res.string.section_technologies,
                                 getTechSkills(),
                                 1f,
-                                Color.Magenta,
+                                Accent.Secondary,
                                 icon = Res.drawable.tech_exp
                             )
                         }
@@ -201,6 +196,11 @@ fun HomeSections(
                         Box(
                             Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 24.dp)
                         ) { WorkExperienceCard(1f) }
+                    }
+                    item {
+                        Box(
+                            Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 24.dp)
+                        ) { EducationCard(1f) }
                     }
                     item {
                         ContactsSection(Modifier.fillMaxWidth().padding(24.dp))

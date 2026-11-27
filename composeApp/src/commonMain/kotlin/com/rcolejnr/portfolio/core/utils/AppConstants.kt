@@ -1,113 +1,22 @@
 package com.rcolejnr.portfolio.core.utils
 
+import com.rcolejnr.portfolio.data.Education
+import com.rcolejnr.portfolio.data.Experience
 import com.rcolejnr.portfolio.data.Project
-import portfolio.composeapp.generated.resources.Res
-import portfolio.composeapp.generated.resources.blank_space_background
-import portfolio.composeapp.generated.resources.blank_space_logo
-import portfolio.composeapp.generated.resources.bs_challenge_1
-import portfolio.composeapp.generated.resources.bs_challenge_2
-import portfolio.composeapp.generated.resources.bs_challenge_3
-import portfolio.composeapp.generated.resources.bs_feature_1
-import portfolio.composeapp.generated.resources.bs_feature_2
-import portfolio.composeapp.generated.resources.bs_feature_3
-import portfolio.composeapp.generated.resources.bs_feature_4
-import portfolio.composeapp.generated.resources.bs_feature_5
-import portfolio.composeapp.generated.resources.bs_feature_6
-import portfolio.composeapp.generated.resources.bs_feature_7
-import portfolio.composeapp.generated.resources.bs_feature_8
-import portfolio.composeapp.generated.resources.e_catalogs_background
-import portfolio.composeapp.generated.resources.e_catalogs_logo
-import portfolio.composeapp.generated.resources.ec_challenge_1
-import portfolio.composeapp.generated.resources.ec_challenge_10
-import portfolio.composeapp.generated.resources.ec_challenge_2
-import portfolio.composeapp.generated.resources.ec_challenge_3
-import portfolio.composeapp.generated.resources.ec_challenge_4
-import portfolio.composeapp.generated.resources.ec_challenge_5
-import portfolio.composeapp.generated.resources.ec_challenge_6
-import portfolio.composeapp.generated.resources.ec_challenge_7
-import portfolio.composeapp.generated.resources.ec_challenge_8
-import portfolio.composeapp.generated.resources.ec_challenge_9
-import portfolio.composeapp.generated.resources.ec_feature_1
-import portfolio.composeapp.generated.resources.ec_feature_2
-import portfolio.composeapp.generated.resources.ec_feature_3
-import portfolio.composeapp.generated.resources.ec_feature_4
-import portfolio.composeapp.generated.resources.ec_feature_5
-import portfolio.composeapp.generated.resources.ec_feature_6
-import portfolio.composeapp.generated.resources.project_bs_desc
-import portfolio.composeapp.generated.resources.project_bs_duration
-import portfolio.composeapp.generated.resources.project_bs_duration_desc
-import portfolio.composeapp.generated.resources.project_bs_growth
-import portfolio.composeapp.generated.resources.project_bs_name
-import portfolio.composeapp.generated.resources.project_bs_short_desc
-import portfolio.composeapp.generated.resources.project_ec_desc
-import portfolio.composeapp.generated.resources.project_ec_duration
-import portfolio.composeapp.generated.resources.project_ec_duration_desc
-import portfolio.composeapp.generated.resources.project_ec_growth
-import portfolio.composeapp.generated.resources.project_ec_name
-import portfolio.composeapp.generated.resources.project_ec_short_desc
-import portfolio.composeapp.generated.resources.project_vt_desc
-import portfolio.composeapp.generated.resources.project_vt_duration
-import portfolio.composeapp.generated.resources.project_vt_duration_desc
-import portfolio.composeapp.generated.resources.project_vt_growth
-import portfolio.composeapp.generated.resources.project_vt_name
-import portfolio.composeapp.generated.resources.project_vt_short_desc
-import portfolio.composeapp.generated.resources.skill_android
-import portfolio.composeapp.generated.resources.skill_app_store
-import portfolio.composeapp.generated.resources.skill_design_patterns
-import portfolio.composeapp.generated.resources.skill_firebase
-import portfolio.composeapp.generated.resources.skill_git
-import portfolio.composeapp.generated.resources.skill_golang
-import portfolio.composeapp.generated.resources.skill_hilt
-import portfolio.composeapp.generated.resources.skill_ios
-import portfolio.composeapp.generated.resources.skill_java
-import portfolio.composeapp.generated.resources.skill_kmp
-import portfolio.composeapp.generated.resources.skill_kotlin
-import portfolio.composeapp.generated.resources.skill_ktor
-import portfolio.composeapp.generated.resources.skill_leetcode
-import portfolio.composeapp.generated.resources.skill_play_console
-import portfolio.composeapp.generated.resources.skill_python
-import portfolio.composeapp.generated.resources.skill_rest_api
-import portfolio.composeapp.generated.resources.skill_swift
-import portfolio.composeapp.generated.resources.tech_android_views
-import portfolio.composeapp.generated.resources.tech_coredata
-import portfolio.composeapp.generated.resources.tech_coroutines
-import portfolio.composeapp.generated.resources.tech_fb_analytics
-import portfolio.composeapp.generated.resources.tech_fb_auth
-import portfolio.composeapp.generated.resources.tech_fb_perf
-import portfolio.composeapp.generated.resources.tech_glide
-import portfolio.composeapp.generated.resources.tech_gradle
-import portfolio.composeapp.generated.resources.tech_jacoco
-import portfolio.composeapp.generated.resources.tech_jetpack_compose
-import portfolio.composeapp.generated.resources.tech_keychain
-import portfolio.composeapp.generated.resources.tech_lifecycle
-import portfolio.composeapp.generated.resources.tech_material_design
-import portfolio.composeapp.generated.resources.tech_nav_component
-import portfolio.composeapp.generated.resources.tech_notifications
-import portfolio.composeapp.generated.resources.tech_paging3
-import portfolio.composeapp.generated.resources.tech_proto_ds
-import portfolio.composeapp.generated.resources.tech_protobuf
-import portfolio.composeapp.generated.resources.tech_retrofit
-import portfolio.composeapp.generated.resources.tech_room
-import portfolio.composeapp.generated.resources.tech_uikit
-import portfolio.composeapp.generated.resources.tech_urlsession
-import portfolio.composeapp.generated.resources.tech_userdefaults
-import portfolio.composeapp.generated.resources.tech_viewmodel
-import portfolio.composeapp.generated.resources.tech_workmanager
-import portfolio.composeapp.generated.resources.viper_todo_list_background
-import portfolio.composeapp.generated.resources.viper_todo_list_logo
-import portfolio.composeapp.generated.resources.vt_challenge_1
-import portfolio.composeapp.generated.resources.vt_challenge_2
-import portfolio.composeapp.generated.resources.vt_challenge_3
-import portfolio.composeapp.generated.resources.vt_challenge_4
-import portfolio.composeapp.generated.resources.vt_challenge_5
-import portfolio.composeapp.generated.resources.vt_challenge_6
-import portfolio.composeapp.generated.resources.vt_feature_1
-import portfolio.composeapp.generated.resources.vt_feature_2
-import portfolio.composeapp.generated.resources.vt_feature_3
-import portfolio.composeapp.generated.resources.vt_feature_4
-import portfolio.composeapp.generated.resources.vt_feature_5
+import com.rcolejnr.portfolio.data.ProjectLink
+import portfolio.composeapp.generated.resources.*
 
 object AppConstants {
+
+    /** Where the site is published; the CVs are served next to index.html (webMain/resources). */
+    private const val SITE_URL = "https://rcolejnr.github.io/Portfolio/"
+
+    /** The CV in the site's language: Portuguese when the site is in Portuguese, English otherwise. */
+    fun resumeUrl(locale: String) = SITE_URL +
+        if (locale.startsWith("pt", ignoreCase = true)) "CV_Ricardo_Miambo_Junior_PT.pdf"
+        else "CV_Ricardo_Miambo_Junior_EN.pdf"
+
+    private fun github(url: String) = ProjectLink(Res.string.about_github, url, Res.drawable.github)
 
     fun getProjects() = listOf(
         Project(
@@ -124,8 +33,93 @@ object AppConstants {
             technologies = getEcsTechStack(),
             challenges = getEcsChallenges(),
             keyFeatures = getEcsKeyFeatures(),
-            link = "https://github.com/rColeJnr/E-Catalog",
-        ), Project(
+            links = listOf(
+                github("https://github.com/rColeJnr/E-Catalog"),
+                ProjectLink(
+                    Res.string.google_play_store,
+                    "https://play.google.com/store/apps/details?id=com.rick.moviecatalog&pcampaignid=web_share",
+                    Res.drawable.google_play,
+                ),
+            ),
+        ),
+        Project(
+            id = "4",
+            name = Res.string.project_ps_name,
+            description = Res.string.project_ps_desc,
+            shortDescription = Res.string.project_ps_short_desc,
+            growth = Res.string.project_ps_growth,
+            image = Res.drawable.compose_multiplatform,
+            logo = Res.drawable.compose_multiplatform,
+            duration = Res.string.project_ps_duration,
+            durationDescription = Res.string.project_ps_duration_desc,
+            platform = "KMP & Microservices",
+            technologies = getPsTechStack(),
+            challenges = getPsChallenges(),
+            keyFeatures = getPsKeyFeatures(),
+            // The backend services are public under this account; the KMP app repo is private
+            links = listOf(github("https://github.com/ProductiveSocial")),
+        ),
+        Project(
+            id = "5",
+            name = Res.string.project_api_name,
+            description = Res.string.project_api_desc,
+            shortDescription = Res.string.project_api_short_desc,
+            growth = Res.string.project_api_growth,
+            image = Res.drawable.go_api,
+            logo = Res.drawable.go_api,
+            duration = Res.string.project_api_duration,
+            durationDescription = Res.string.project_api_duration_desc,
+            platform = "Go · Backend",
+            technologies = getApiTechStack(),
+            challenges = getApiChallenges(),
+            keyFeatures = getApiKeyFeatures(),
+            links = listOf(github("https://github.com/rColeJnr/Jujutsu-Kaisen-API")),
+        ),
+        Project(
+            id = "6",
+            name = Res.string.project_cli_name,
+            description = Res.string.project_cli_desc,
+            shortDescription = Res.string.project_cli_short_desc,
+            growth = Res.string.project_cli_growth,
+            image = Res.drawable.go_cli,
+            logo = Res.drawable.go_cli,
+            duration = Res.string.project_cli_duration,
+            durationDescription = Res.string.project_cli_duration_desc,
+            platform = "Go · CLI/TUI",
+            technologies = getCliTechStack(),
+            challenges = getCliChallenges(),
+            keyFeatures = getCliKeyFeatures(),
+            // Not on GitHub yet: add github("https://github.com/rColeJnr/<repo>") once pushed
+            links = emptyList(),
+        ),
+        Project(
+            id = "7",
+            name = Res.string.project_data_name,
+            description = Res.string.project_data_desc,
+            shortDescription = Res.string.project_data_short_desc,
+            growth = Res.string.project_data_growth,
+            image = Res.drawable.data_ml,
+            logo = Res.drawable.data_ml,
+            duration = Res.string.project_data_duration,
+            durationDescription = Res.string.project_data_duration_desc,
+            platform = "Python · Data & ML",
+            technologies = getDataTechStack(),
+            challenges = getDataChallenges(),
+            keyFeatures = getDataKeyFeatures(),
+            links = listOf(
+                ProjectLink(
+                    Res.string.link_ml_course,
+                    "https://github.com/rColeJnr/Fundamentos-de-Machine-Learning",
+                    Res.drawable.github,
+                ),
+                ProjectLink(
+                    Res.string.link_score_predictor,
+                    "https://github.com/rColeJnr/predict_anime_score",
+                    Res.drawable.github,
+                ),
+            ),
+        ),
+        Project(
             id = "2",
             name = Res.string.project_vt_name,
             description = Res.string.project_vt_desc,
@@ -139,8 +133,9 @@ object AppConstants {
             technologies = getVTATechStack(),
             challenges = getVTAChallenges(),
             keyFeatures = getVTAKeyFeatures(),
-            link = "https://github.com/rColeJnr/Viper-Todo-List",
-        ), Project(
+            links = listOf(github("https://github.com/rColeJnr/Viper-Todo-List")),
+        ),
+        /* Project(
             id = "3",
             name = Res.string.project_bs_name,
             description = Res.string.project_bs_desc,
@@ -154,8 +149,65 @@ object AppConstants {
             technologies = getBlankSpaceTechStack(),
             challenges = getBlankSpaceChallenges(),
             keyFeatures = getBlankSpaceKeyFeatures(),
-            link = "https://github.com/spongycode/blank-space",
-        )
+            links = listOf(github("https://github.com/spongycode/blank-space")),
+        ), */
+    )
+
+    fun getExperience() = listOf(
+        Experience(
+            company = "Patres",
+            place = Res.string.exp_patres_place,
+            role = Res.string.exp_patres_role,
+            period = Res.string.exp_patres_period,
+            description = Res.string.exp_patres_desc,
+            bullets = listOf(
+                Res.string.exp_patres_bullet_1,
+                Res.string.exp_patres_bullet_2,
+                Res.string.exp_patres_bullet_3,
+                Res.string.exp_patres_bullet_4,
+                Res.string.exp_patres_bullet_5,
+                Res.string.exp_patres_bullet_6,
+            ),
+        ),
+        Experience(
+            company = "Byndyusoft",
+            place = Res.string.exp_byndyusoft_place,
+            role = Res.string.exp_byndyusoft_role,
+            period = Res.string.exp_byndyusoft_period,
+            description = null,
+            bullets = listOf(Res.string.exp_byndyusoft_bullet_1),
+        ),
+    )
+
+    fun getEducation() = listOf(
+        Education(
+            institution = Res.string.edu_itmo_name,
+            degree = Res.string.edu_itmo_degree,
+            period = "2024 – 2026",
+            details = listOf(Res.string.edu_itmo_thesis, Res.string.edu_itmo_scholarship),
+        ),
+        Education(
+            institution = Res.string.edu_bstu_name,
+            degree = Res.string.edu_bstu_degree,
+            period = "2020 – 2024",
+            details = listOf(
+                Res.string.edu_bstu_thesis,
+                Res.string.edu_bstu_scholarship,
+                Res.string.edu_bstu_second_degree,
+            ),
+        ),
+        Education(
+            institution = Res.string.edu_cert_name,
+            degree = Res.string.edu_cert_go,
+            period = "",
+            details = emptyList(),
+        ),
+        Education(
+            institution = Res.string.edu_udemy_name,
+            degree = Res.string.edu_cert_tdd,
+            period = "2021",
+            details = emptyList(),
+        ),
     )
 
     fun getProgrammingLanguages() = listOf(
@@ -164,7 +216,7 @@ object AppConstants {
         Res.string.skill_python,
         Res.string.skill_swift,
         Res.string.skill_java,
-        Res.string.skill_hilt,
+        Res.string.skill_sql,
     )
 
     fun getTechSkills() = listOf(
@@ -172,13 +224,20 @@ object AppConstants {
         Res.string.skill_ios,
         Res.string.skill_kmp,
         Res.string.skill_ktor,
+        Res.string.tech_fastapi,
         Res.string.skill_rest_api,
+        Res.string.tech_postgresql,
+        Res.string.skill_docker,
+        Res.string.skill_ml,
+        Res.string.skill_data_pipelines,
+        Res.string.skill_testing,
+        Res.string.skill_security,
         Res.string.skill_git,
         Res.string.skill_firebase,
         Res.string.skill_design_patterns,
         Res.string.skill_leetcode,
         Res.string.skill_play_console,
-        Res.string.skill_app_store
+        Res.string.skill_app_store,
     )
 
     fun getEcsTechStack() = listOf(
@@ -197,7 +256,9 @@ object AppConstants {
         Res.string.tech_proto_ds,
         Res.string.tech_jacoco,
         Res.string.tech_paging3,
-        Res.string.tech_gradle
+        Res.string.tech_ui_tests,
+        Res.string.tech_keystore,
+        Res.string.tech_gradle,
     )
 
     fun getEcsChallenges() = listOf(
@@ -211,6 +272,8 @@ object AppConstants {
         Res.string.ec_challenge_8,
         Res.string.ec_challenge_9,
         Res.string.ec_challenge_10,
+        Res.string.ec_challenge_11,
+        Res.string.ec_challenge_12,
     )
 
     fun getEcsKeyFeatures() = listOf(
@@ -220,6 +283,111 @@ object AppConstants {
         Res.string.ec_feature_4,
         Res.string.ec_feature_5,
         Res.string.ec_feature_6,
+        Res.string.ec_feature_7,
+        Res.string.ec_feature_8,
+        Res.string.ec_feature_9,
+        Res.string.ec_feature_10,
+        Res.string.ec_feature_11,
+    )
+
+    fun getPsTechStack() = listOf(
+        Res.string.skill_kmp,
+        Res.string.skill_kotlin,
+        Res.string.skill_ktor,
+        Res.string.skill_python,
+        Res.string.tech_jetpack_compose,
+        Res.string.tech_coroutines,
+        Res.string.tech_sqldelight,
+        Res.string.tech_postgresql,
+        Res.string.tech_fastapi,
+        Res.string.tech_llm_ai,
+        Res.string.tech_streamlit,
+        Res.string.tech_docker,
+        Res.string.skill_rest_api,
+        Res.string.tech_gradle,
+    )
+
+    fun getPsChallenges() = listOf(
+        Res.string.ps_challenge_1,
+        Res.string.ps_challenge_2,
+        Res.string.ps_challenge_3,
+        Res.string.ps_challenge_4,
+    )
+
+    fun getPsKeyFeatures() = listOf(
+        Res.string.ps_feature_1,
+        Res.string.ps_feature_2,
+        Res.string.ps_feature_3,
+        Res.string.ps_feature_4,
+        Res.string.ps_feature_5,
+        Res.string.ps_feature_6,
+        Res.string.ps_feature_7,
+    )
+
+    fun getApiTechStack() = listOf(
+        Res.string.skill_golang,
+        Res.string.tech_go_nethttp,
+        Res.string.tech_jwt,
+        Res.string.tech_sqlite,
+        Res.string.tech_rate_limit,
+        Res.string.skill_rest_api,
+    )
+
+    fun getApiChallenges() = listOf(
+        Res.string.api_challenge_1,
+        Res.string.api_challenge_2,
+        Res.string.api_challenge_3,
+    )
+
+    fun getApiKeyFeatures() = listOf(
+        Res.string.api_feature_1,
+        Res.string.api_feature_2,
+        Res.string.api_feature_3,
+        Res.string.api_feature_4,
+    )
+
+    fun getCliTechStack() = listOf(
+        Res.string.skill_golang,
+        Res.string.tech_cobra_viper,
+        Res.string.tech_termdash,
+        Res.string.tech_sqlite,
+        Res.string.tech_go_testing,
+    )
+
+    fun getCliChallenges() = listOf(
+        Res.string.cli_challenge_1,
+        Res.string.cli_challenge_2,
+        Res.string.cli_challenge_3,
+    )
+
+    fun getCliKeyFeatures() = listOf(
+        Res.string.cli_feature_1,
+        Res.string.cli_feature_2,
+        Res.string.cli_feature_3,
+        Res.string.cli_feature_4,
+        Res.string.cli_feature_5,
+    )
+
+    fun getDataTechStack() = listOf(
+        Res.string.skill_python,
+        Res.string.tech_pandas_sklearn,
+        Res.string.tech_xgboost,
+        Res.string.tech_streamlit,
+        Res.string.tech_snakemake_nextflow,
+        Res.string.tech_sqlite,
+    )
+
+    fun getDataChallenges() = listOf(
+        Res.string.data_challenge_1,
+        Res.string.data_challenge_2,
+        Res.string.data_challenge_3,
+    )
+
+    fun getDataKeyFeatures() = listOf(
+        Res.string.data_feature_1,
+        Res.string.data_feature_2,
+        Res.string.data_feature_3,
+        Res.string.data_feature_4,
     )
 
     fun getVTATechStack() = listOf(

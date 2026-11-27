@@ -1,14 +1,14 @@
 <resources>
     <!-- Header -->
-    <string name="header_title">Mobile Developer</string>
+    <string name="header_title">Software Engineer</string>
     <string name="nav_about">About</string>
     <string name="nav_projects">Projects</string>
     <string name="nav_experience">Experience</string>
 
     <!-- About Section -->
     <string name="about_greeting">Ricardo Junior</string>
-    <string name="about_title">Android &amp; iOS Developer</string>
-    <string name="about_description">I am a performance-driven Native Mobile Developer focused on architecting scalable, modular systems. I bring production-ready rigor to every layer of development, from low-level build logic to UIs. With experience in Agile collaborations and a commitment to evolving with industry standards.</string>
+    <string name="about_title">Software Engineer · Mobile, Backend &amp; Data</string>
+    <string name="about_description">I am a software engineer with a Master’s in Informatics and Computer Engineering (Artificial Intelligence, ITMO University) and a Bachelor’s in Mechanical Engineering. I build reliable, well-structured software end to end: native and multiplatform mobile apps (Android, iOS, Kotlin Multiplatform), backend services in Kotlin, Go and Python, and data and machine-learning pipelines. I have shipped production iOS features in a Scrum organisation of 25+ people, I write tested code, and I work in Portuguese, English and Russian.</string>
     <string name="about_resume">Resume</string>
     <string name="about_github">GitHub</string>
     <string name="profile_photo">Profile Photo</string>
@@ -21,30 +21,14 @@
 
     <!-- Work Experience -->
     <string name="work_exp_title">Work Experience</string>
-    <string name="work_exp_duration">1+ Year</string>
-    <string name="work_exp_role">iOS Developer Intern</string>
-    <string name="work_exp_company_desc">Operated as a core member of a 2-person iOS team within a large-scale cross-functional organization of 25+ professionals, including Backend Engineers, DevOps, Project Managers, Product Owners, UI/UX Designers, and QA Testers. Contributed to a high-concurrency platform using a modified version of Clean Swift (VIP), Clean Swift (VIPER) architecture in a 100% remote, enterprise-grade Agile environment.</string>
 
-    <string name="work_exp_bullet_1">Developed and maintained WebSocket systems for instant messaging and server-driven notifications, coordinating real-time data synchronization with CoreData.</string>
-    <string name="work_exp_bullet_2">Engineered secure JWT-based authentication flows and handled encrypted document uploads for server-side processing of sensitive data.</string>
-    <string name="work_exp_bullet_3">Co-developed a custom image caching and loading library, significantly reducing network overhead and ensuring a smooth, high-performance image loading.</string>
-    <string name="work_exp_bullet_4">Maintained a pre-existing Clean-Swift pattern that maintains a unidirectional data flow, ensuring strict modularity and high testability across complex feature sets.</string>
 
-    <string name="agile_title">Agile Lifecycle Management &amp; Professional Technical Communication</string>
-    <string name="agile_bullet_1">Mastered the Agile/Scrum lifecycle within a large team, managing complex tasks and sprint milestones in Jira.</string>
-    <string name="agile_bullet_2">Optimized delivery timelines by managing a high volume of Jira tickets, participating in daily stand-ups, and providing accurate effort estimations for complex feature implementations.</string>
-    <string name="agile_bullet_3">Maintained high productivity in a 100% remote environment, utilizing Telegram and Google Meets to bridge communication gaps and ensure zero-delay in milestone reporting</string>
-    <string name="agile_bullet_4">Acted as a technical bridge between iOS development and the broader 25+ person team, negotiating API contracts with Backend and ensuring UI/UX feasibility with Design.</string>
-    <string name="agile_bullet_5">Navigated a high-activity GitHub environment, performing rigorous code reviews and managing complex merge cycles to ensure codebase integrity.</string>
-    <string name="agile_bullet_6">Evolved from task execution to high-level ownership, identifying technical needs and delegating sub-tasks based on shifting project requirements and manager directives.</string>
 
     <!-- Languages -->
     <string name="languages_title">Languages</string>
     <string name="lang_portuguese">Portuguese</string>
-    <string name="lang_native"> - Native</string>
     <string name="lang_english">English</string>
     <string name="lang_russian">Russian</string>
-    <string name="lang_fluent"> - Fluent</string>
 
     <!-- Contact Section -->
     <string name="contact_cta">Let's build something together</string>
@@ -62,8 +46,8 @@
 
     <!-- AppConstants - Projects -->
     <string name="project_ec_name">E-Catalogs</string>
-    <string name="project_ec_desc">E-Catalogs is a sophisticated multimedia discovery platform supporting movies, books, anime, manga, and TV series. Developed since 2022, it evolved from a simple project into a robust, multi-module architecture built on Clean Architecture and MVVM principles. The application features a high-performance offline-first engine using Paging 3 and Room, with dependency injection via Hilt and state management through Proto Datastore. It showcases a modern UI transition from XML to Jetpack Compose, unified by a scalable design system. The build system leverages Gradle Version Catalogs and Convention Plugins, ensuring production-ready scalability and professional-grade maintainability across all features.</string>
-    <string name="project_ec_short_desc">A comprehensive movie, books and anime browsing and discovery app</string>
+    <string name="project_ec_desc">E-Catalogs is a multimedia discovery app for movies, TV series, books, anime, manga and video games, built on five public APIs (TMDB, NYT, Gutendex, Jikan and IGDB). Developed since 2022, it evolved from a simple project into a multi-module architecture built on Clean Architecture and MVVM: an offline-first engine with Paging 3 and Room, dependency injection with Hilt, and state in Proto DataStore. Background sync with WorkManager notifies users about new content in every area, trailers play inside the app, and 84 instrumented UI tests cover every screen flow, run by a GitHub Actions pipeline that also ships tagged releases to Google Play. The UI is moving from XML to Jetpack Compose, unified by a shared design system, and the build uses Gradle version catalogs and convention plugins.</string>
+    <string name="project_ec_short_desc">Discover movies, series, books, anime, manga and video games in one app</string>
     <string name="project_ec_growth">Over four years of independent development, I evolved from a simple developer into a systems-oriented engineer capable of managing enterprise-scale Android lifecycles.\nMy growth is defined by architectural resilience, I successfully navigated this project through the industry’s shifts in guidelines of how to build a production ready android app.\nThis project serves as a laboratory where I transitioned from writing code that simply \"works\" to architecting scalable, maintainable systems. By treating a personal project with production-grade rigor, I believe I could independently implement the same \nsophisticated workflows and modular standards found in high-concurrency professional environments.\nWithout external direction, I studied the \"invisible\" side of professional development of a robust application.</string>
     <string name="project_ec_duration">Since 2022</string>
     <string name="project_ec_duration_desc">This project represents an endless development lifecycle of continuous modernization.</string>
@@ -144,7 +128,7 @@
     <string name="ec_challenge_9">Pagination with RemoteMediator using Paging3 with REST APIs and Room.</string>
     <string name="ec_challenge_10">Implement an offline-first architecture</string>
 
-    <string name="ec_feature_1">Unified Discovery App: A comprehensive catalog system for Movies, Books, Anime, Manga and Tv Series, integrating multiple industry-standard APIs.</string>
+    <string name="ec_feature_1">Unified Discovery App: a single catalog for movies, TV series, books, anime, manga and video games, integrating five public APIs.</string>
     <string name="ec_feature_2">Modular Design: A highly decoupled architecture where each category (e.g. Books) is divided into its own data modules and UI modules, ensuring massive scalability.</string>
     <string name="ec_feature_3">Deep-Link Navigation: Implemented a robust Jetpack Navigation Graph system to manage complex transitions and data share between modules.</string>
     <string name="ec_feature_4">Offline-First: Engineered a resilient data layer using Paging3 and Room for local cache, providing a seamless infinite-scroll experience that functions well without connectivity.</string>
@@ -179,4 +163,138 @@
     <string name="bs_feature_7">Real-Time Data Sync: Leveraged Firebase Firestore to ensure that messages and \"Member Edits\" updated instantly across all devices</string>
     <string name="bs_feature_8">Smart Background Notifications: With Android WorkManager handled background tasks, ensuring users receive alerts for new memes and real-time notifications for incoming messages when the app is in the background.</string>
 
+    <!-- ProductiveSocial Details -->
+    <string name="project_ps_name">ProductiveSocial</string>
+    <string name="project_ps_short_desc">A cross-platform productivity app with AI insights, backed by four microservices</string>
+    <string name="project_ps_desc">ProductiveSocial brings task, habit and routine management and Pomodoro focus sessions into one place, with AI analysis of how you work. It is my Master’s thesis project: a Kotlin Multiplatform client for Android, iOS and desktop (Compose Multiplatform, SQLDelight, Ktor Client, Koin), backed by four containerised microservices on PostgreSQL: selfmanager (users, tasks, habits, routines and projects), timer (Pomodoro sessions and focus statistics) and analytics (AI reports) in Kotlin/Ktor, and billing (credits and LLM/ML inference) in Python/FastAPI, plus admin and user dashboards in Streamlit. Roadmap: journal (its screen is already in the app), social accountability, notes and shared focus rooms.</string>
+    <string name="project_ps_growth">This project took me from building one app to designing a whole system: splitting it into services with clear ownership, sharing one login across them, letting services call each other securely, and keeping data consistent between offline devices and the server. Building the billing service in Python next to the Kotlin services, and deploying everything as Docker images on Render, taught me to treat infrastructure, data and money as part of the product.</string>
+    <string name="project_ps_duration">Apr – Jun 2026</string>
+    <string name="project_ps_duration_desc">Designed and built in three months as my Master’s thesis at ITMO University, during an internship at Byndyusoft.</string>
+    <string name="project_ps_platform">KMP &amp; Microservices</string>
+
+    <string name="tech_sqldelight">SQLDelight</string>
+    <string name="tech_postgresql">PostgreSQL &amp; Exposed ORM</string>
+    <string name="tech_docker">Docker &amp; Render</string>
+    <string name="tech_llm_ai">LLM &amp; AI Inference (Claude / OpenAI / Ollama)</string>
+    <string name="tech_fastapi">FastAPI</string>
+
+    <string name="ps_challenge_1">One login across services: the Kotlin services share a JWT, billing issues its own and the user dashboard links both accounts; service-to-service calls use an internal API key.</string>
+    <string name="ps_challenge_2">Offline-first sync: clients create records with their own IDs, the server maps them to its own and returns everything changed since the last sync, deletions included. A Pomodoro can start on one device and finish on another.</string>
+    <string name="ps_challenge_3">An auditable credit ledger: every deposit and charge is logged with the balance after it, so each credit can be traced.</string>
+    <string name="ps_challenge_4">Turning data from several services into one AI request: analytics pulls tasks, habits, routines and focus statistics from selfmanager and timer, and billing runs the model (Claude, OpenAI or a local Ollama).</string>
+
+    <string name="ps_feature_1">Tasks, habits, routines, projects and goals, stored offline on the device.</string>
+    <string name="ps_feature_2">Pomodoro timer: pause, resume, complete or abandon sessions, with adaptive break suggestions, recommended durations from your history and an abandonment-risk prediction.</string>
+    <string name="ps_feature_3">Focus statistics: patterns by hour and day, completion rates per task, habit or routine, and a weekly summary.</string>
+    <string name="ps_feature_4">AI analysis (6 types): productivity summary, task prioritisation, habit insights, routine optimisation, weekly focus recap and free-form questions.</string>
+    <string name="ps_feature_5">Credits and model registry: credit balances with a full transaction log, and a registry for scikit-learn and LLM models.</string>
+    <string name="ps_feature_6">Kotlin Multiplatform client: one Compose Multiplatform codebase for Android, iOS and desktop.</string>
+
+
+    <!-- Experience, education and new projects -->
+    <string name="tech_ui_tests">Espresso &amp; Compose UI tests</string>
+    <string name="tech_keystore">Android Keystore (AES-GCM)</string>
+    <string name="tech_streamlit">Streamlit</string>
+    <string name="tech_jwt">JWT</string>
+    <string name="tech_sqlite">SQLite</string>
+    <string name="tech_cobra_viper">Cobra &amp; Viper</string>
+    <string name="tech_xgboost">XGBoost</string>
+    <string name="tech_pandas_sklearn">Pandas &amp; Scikit-learn</string>
+    <string name="tech_snakemake_nextflow">Snakemake &amp; Nextflow</string>
+    <string name="skill_sql">SQL</string>
+    <string name="skill_docker">Docker</string>
+    <string name="project_api_name">Jujutsu Kaisen API</string>
+    <string name="edu_cert_name">Stepik</string>
+    <string name="education_title">Education &amp; Certifications</string>
+    <string name="exp_patres_place">Moscow, Russia (remote)</string>
+    <string name="exp_patres_role">Junior iOS Developer (promoted from unpaid intern)</string>
+    <string name="exp_patres_period">Nov 2024 – Jan 2026</string>
+    <string name="exp_patres_desc">iOS app with up to 1,000 daily users, offline mode and complex forms. Two full release cycles in a Scrum organisation of 25+ people.</string>
+    <string name="exp_patres_bullet_1">Authentication and session: developed the full registration and login flow, with SMS codes, Mobile ID, a device JWT, and access and refresh tokens stored in the Keychain, through to profile onboarding.</string>
+    <string name="exp_patres_bullet_2">Sensitive data: developed the health analyses and certificates module (scanning QR codes and PDFs from the project’s partner authorities and uploading them to our server for processing, results privacy, data deletion), promo code support and the full Settings screen.</string>
+    <string name="exp_patres_bullet_3">Local data and performance: synced chat and notifications with CoreData, migrated the data model with no loss of user data, implemented app-wide caching and pagination, and reimplemented the image cache with NSCache.</string>
+    <string name="exp_patres_bullet_4">Real time: developed users’ online status and reworked the chat (Socket.IO) and in-app notifications (Starscream), with standardised types and action buttons.</string>
+    <string name="exp_patres_bullet_5">Quality and teamwork: wrote 46 unit tests (≥ 65% coverage on new code) and introduced SwiftLint with a pre-commit hook (80% fewer lint comments). Fixed a long-standing race condition in Combine. Reviewed every merge (mandatory) and took part in every test and production release (GitHub Actions, fastlane, TestFlight).</string>
+    <string name="exp_patres_bullet_6">Recommendation: my head of iOS wrote me a recommendation letter rating my level as typical of 1.5 to 2 years of experience.</string>
+    <string name="exp_byndyusoft_place">Saint Petersburg, Russia</string>
+    <string name="exp_byndyusoft_role">Master’s thesis internship</string>
+    <string name="exp_byndyusoft_period">Sep 2025 – Apr 2026</string>
+    <string name="exp_byndyusoft_bullet_1">ProductiveSocial: a system of 4 containerised microservices (Ktor, FastAPI) with PostgreSQL, deployed on Render: an LLM inference gateway (Claude, OpenAI, Ollama) and ML model registry, credit-based billing with a transaction audit log, AI productivity analysis, and admin and user dashboards (Streamlit). See Projects.</string>
+    <string name="edu_itmo_name">ITMO University · Saint Petersburg, Russia</string>
+    <string name="edu_itmo_degree">Master’s in Informatics and Computer Engineering (09.04.01), specialisation in Artificial Intelligence</string>
+    <string name="edu_itmo_thesis">Thesis: “Development of a fault-tolerant microservice architecture for a productivity-optimisation mobile app with machine-learning integration” (ProductiveSocial).</string>
+    <string name="edu_itmo_scholarship">Russian Government scholarship.</string>
+    <string name="edu_bstu_name">Belgorod State Technological University named after V.G. Shukhov (BSTU) · Russia</string>
+    <string name="edu_bstu_degree">Bachelor’s in Mechanical Engineering (technologies, equipment and automation of mechanical production)</string>
+    <string name="edu_bstu_thesis">Final thesis (grade: excellent): “Improving transport and handling operations with a robotic system with computer vision”.</string>
+    <string name="edu_bstu_scholarship">Russian Government and Mozambican Government scholarships.</string>
+    <string name="edu_bstu_second_degree">Official second (technical) degree in Computer Science, BSTU, 2023 – 2024.</string>
+    <string name="edu_cert_go">Go programming certificate</string>
+    <string name="skill_ml">Machine Learning (Scikit-learn, XGBoost, PyTorch)</string>
+    <string name="skill_data_pipelines">Data pipelines (Snakemake, Nextflow)</string>
+    <string name="skill_testing">Testing (JUnit, Espresso, XCTest, TDD)</string>
+    <string name="skill_security">Security (JWT, Keychain, Android Keystore)</string>
+    <string name="tech_go_nethttp">Go net/http (no framework)</string>
+    <string name="tech_rate_limit">Rate limiting (token bucket)</string>
+    <string name="tech_termdash">termdash (terminal UI)</string>
+    <string name="tech_go_testing">Go testing package</string>
+    <string name="link_ml_course">ML course</string>
+    <string name="link_score_predictor">Score predictor</string>
+    <string name="ec_feature_7">Background Sync &amp; Notifications: WorkManager refreshes the trending lists on a schedule the user chooses and notifies about new content, with a switch per category in Settings.</string>
+    <string name="ec_feature_8">Video Games: a new area powered by IGDB, built entirely in Jetpack Compose (catalog, details, search and favorites).</string>
+    <string name="ec_feature_9">Secure Token Storage: API tokens are encrypted with an AES-256-GCM key kept in the Android Keystore.</string>
+    <string name="ec_feature_10">In-App Trailers: YouTube trailers play inside the details screen, in a swipeable gallery with the poster and backdrops, or full screen without restarting when the phone rotates.</string>
+    <string name="ec_feature_11">CI/CD: GitHub Actions runs unit tests, lint, every build variant and the UI tests on emulators for each pull request; a version tag builds the signed bundle and uploads it to Google Play.</string>
+    <string name="ec_challenge_11">Writing 84 instrumented UI tests (Espresso, Compose UI Test) with Hilt test doubles; they found real bugs that I then fixed (a lost scroll position, a double toolbar, a broken demo search).</string>
+    <string name="ec_challenge_12">Keeping the tests deterministic and running on Android 16+: an in-memory DataStore, fake authentication, a test WorkManager and Espresso 3.7.</string>
+    <string name="ps_feature_7">Dashboards: an admin dashboard (users, credits, models, predictions and reports) and a user dashboard, both in Streamlit.</string>
+    <string name="project_api_short_desc">A REST API in Go on net/http, with no web framework</string>
+    <string name="project_api_desc">A REST API about the anime Jujutsu Kaisen (characters, cursed techniques, domain expansions, episodes and terminology), written in Go on the standard net/http router with no web framework. It follows a layered design (handlers, services, repositories) on SQLite, protects every write endpoint with JWT authentication, and runs each request through a middleware chain built by hand: CORS, request ID, logging, panic recovery, per-client rate limiting and response caching.</string>
+    <string name="project_api_growth">Building every piece myself, instead of reaching for a framework, showed me what frameworks usually hide: how middleware wraps a handler, why a request ID matters when reading logs, how a token bucket limits each client, and how to keep handlers thin by moving logic into services. It is where my Go reading (“The Go Programming Language”, “Modern API Development in Go”) turned into working code.</string>
+    <string name="project_api_duration">October 2026</string>
+    <string name="project_api_duration_desc">Built after my Stepik Go certificate, alongside the Go books I studied.</string>
+    <string name="api_challenge_1">Composing the middleware chain in the right order (CORS → request ID → logger → recover → rate limit → cache) with plain net/http handlers.</string>
+    <string name="api_challenge_2">A per-client token bucket, with a stricter limit on the login endpoint, so one noisy client cannot exhaust the API.</string>
+    <string name="api_challenge_3">Consistent pagination and filtering across five resources, with clear errors for invalid parameters.</string>
+    <string name="api_feature_1">Five resources: characters, cursed techniques, domain expansions, episodes and terminology, each with pagination and filters.</string>
+    <string name="api_feature_2">JWT authentication: login, and a middleware that protects every create, update and delete endpoint.</string>
+    <string name="api_feature_3">A request ID on every request, carried into the logs and error reports.</string>
+    <string name="api_feature_4">A health endpoint that checks the database connection.</string>
+    <string name="project_cli_name">Go Command-Line Tools</string>
+    <string name="project_cli_short_desc">A Pomodoro terminal app and four command-line tools in Go</string>
+    <string name="project_cli_desc">Command-line applications in Go, built while working through the book “Powerful Command-Line Applications in Go”. The largest is Pomo, an interactive Pomodoro timer for the terminal: a Cobra/Viper CLI with configurable pomodoro and break lengths, a termdash interface with buttons and live widgets, session history in SQLite (with an in-memory repository for tests), and daily and weekly summary charts. The others are pScan, a TCP port scanner with a managed hosts list; todo, a task list manager; walk, a file-system crawler that lists, archives or deletes files with logging; and wc, a word, line and rune counter.</string>
+    <string name="project_cli_growth">These tools taught me Go beyond web servers: designing command-line interfaces with subcommands and config files, building interactive terminal UIs, working with files and the network, and writing table-driven tests. Swapping SQLite for an in-memory repository in Pomo made the value of the repository pattern concrete.</string>
+    <string name="project_cli_duration">2026</string>
+    <string name="project_cli_duration_desc">Built chapter by chapter while studying the book.</string>
+    <string name="cli_challenge_1">Keeping the Pomodoro timer responsive while several widgets update at the same time.</string>
+    <string name="cli_challenge_2">Making storage swappable (SQLite or in memory) behind one repository interface, so the timer logic can be tested without a database.</string>
+    <string name="cli_challenge_3">Scanning TCP ports on a list of hosts and reporting clearly which ports are open or closed.</string>
+    <string name="cli_feature_1">Pomo: interactive Pomodoro timer with start and pause buttons, configurable intervals and live progress.</string>
+    <string name="cli_feature_2">Pomo summaries: a daily bar chart and a weekly line chart of focus time.</string>
+    <string name="cli_feature_3">pScan: TCP port scanner with add, list and delete commands for its hosts list.</string>
+    <string name="cli_feature_4">walk: lists files, filters them by extension and size, and archives or deletes them, with an optional deletion log.</string>
+    <string name="cli_feature_5">todo and wc: a task list manager and a word, line and rune counter, both with tests.</string>
+    <string name="project_data_name">Data &amp; Machine Learning</string>
+    <string name="project_data_short_desc">Data pipelines, ETL, an XGBoost model and a free ML course in Portuguese</string>
+    <string name="project_data_desc">The data side of my Master’s in AI. Reproducible pipelines in Snakemake and Nextflow (with conda environments) that assemble and annotate bacterial genomes, with quality control at every step (FastQC, SPAdes, QUAST, Prokka, ABRicate). An ETL project that cleans, integrates and stores large datasets in SQL and removes anomalies. An XGBoost model that predicts MyAnimeList scores (MAE 0.40 and R² 0.50, against 0.44 and 0.43 for a linear baseline), served with Streamlit. And “Machine Learning Sem Barreiras”, an open-source introductory course in Portuguese that builds that model step by step.</string>
+    <string name="project_data_growth">These projects taught me that most of the work happens before the model: cleaning the data, checking quality at each step, and making a pipeline that someone else can rerun and get the same result. Writing a course in Portuguese made me explain every choice, such as why one regression model and not another, in plain words.</string>
+    <string name="project_data_duration">2024 – 2026</string>
+    <string name="project_data_duration_desc">Coursework and personal projects during my Master’s at ITMO University.</string>
+    <string name="data_challenge_1">Making the genome pipeline reproducible on another machine: pinned conda environments, sample sheets and parameters, and the same workflow written in both Snakemake and Nextflow.</string>
+    <string name="data_challenge_2">Finding and removing anomalies without losing valid data, then storing the cleaned data in SQL.</string>
+    <string name="data_challenge_3">Beating a linear baseline with XGBoost and GridSearchCV, measured with MAE and R².</string>
+    <string name="data_feature_1">Genome pipelines: quality control, assembly, quality assessment, annotation and resistance-gene screening.</string>
+    <string name="data_feature_2">ETL: cleaning, anomaly detection, data integration and SQL storage.</string>
+    <string name="data_feature_3">Score predictor: an XGBoost model with a Streamlit web app and an ML system-design document.</string>
+    <string name="data_feature_4">“Machine Learning Sem Barreiras”: a four-module course from Python basics to deploying a model.</string>
+
+    <!-- Hero facts, language levels, certificates -->
+    <string name="hero_fact_1">MSc in AI · ITMO University</string>
+    <string name="hero_fact_2">BSc in Mechanical Engineering</string>
+    <string name="hero_fact_3">Android · iOS · Go · Python</string>
+    <string name="lang_level_native">Native</string>
+    <string name="lang_level_fluent">Fluent</string>
+    <string name="lang_level_advanced">Advanced</string>
+    <string name="edu_udemy_name">Udemy</string>
+    <string name="edu_cert_tdd">Android 11 Test-Driven Development</string>
 </resources>
